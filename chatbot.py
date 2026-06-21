@@ -17,8 +17,10 @@ from nltk.stem import WordNetLemmatizer
 nltk.download('popular', quiet=True) # for downloading packages
 
 # uncomment the following only the first time
-#nltk.download('punkt') # first-time use only
-#nltk.download('wordnet') # first-time use only
+nltk.download('punkt') # first-time use only
+nltk.download('wordnet') # first-time use only
+nltk.download('punkt_tab')
+
 
 
 #Reading in the corpus
@@ -40,7 +42,13 @@ def LemNormalize(text):
 
 # Keyword Matching
 GREETING_INPUTS = ("hello", "hi", "greetings", "sup", "what's up","hey",)
-GREETING_RESPONSES = ["hi", "hey", "*nods*", "hi there", "hello", "I am glad! You are talking to me"]
+GREETING_RESPONSES = [
+"Hello! How can I help you with cybersecurity?",
+"Hi there!",
+"Greetings!",
+"Welcome to CyberBot.",
+"Hello! Ask me anything about cybersecurity."
+]
 
 def greeting(sentence):
     """If user's input is a greeting, return a greeting response"""
@@ -51,7 +59,7 @@ def greeting(sentence):
 
 # Generating response
 def response(user_response):
-    robo_response=''
+   CYBERBOT_response=''
     sent_tokens.append(user_response)
     TfidfVec = TfidfVectorizer(tokenizer=LemNormalize, stop_words='english')
     tfidf = TfidfVec.fit_transform(sent_tokens)
@@ -61,32 +69,40 @@ def response(user_response):
     flat.sort()
     req_tfidf = flat[-2]
     if(req_tfidf==0):
-        robo_response=robo_response+"I am sorry! I don't understand you"
-        return robo_response
+        CYBERBOT_response=CYBERBOT_response+"I am sorry! I don't understand you"
+        return CYBERBOT_response
     else:
-        robo_response = robo_response+sent_tokens[idx]
-        return robo_response
+        CYBERBOT_response = CYBERBOT_response+sent_tokens[idx]
+        return CYBERBOT_response
 
 
-flag=True
-print("ROBO: My name is Robo. I will answer your queries about Chatbots. If you want to exit, type Bye!")
-while(flag==True):
-    user_response = input()
-    user_response=user_response.lower()
-    if(user_response!='bye'):
-        if(user_response=='thanks' or user_response=='thank you' ):
-            flag=False
-            print("ROBO: You are welcome..")
-        else:
-            if(greeting(user_response)!=None):
-                print("ROBO: "+greeting(user_response))
-            else:
-                print("ROBO: ",end="")
-                print(response(user_response))
-                sent_tokens.remove(user_response)
-    else:
-        flag=False
-        print("ROBO: Bye! take care..")    
+flag = True
+
+print("CYBERBOT: Hello! I am CyberBot.")
+print("CYBERBOT: I answer cybersecurity-related questions.")
+print("CYBERBOT: Type 'bye' to exit.")
+
+while flag:
+user_response = input("You: ")
+user_response = user_response.lower()
+
+```
+if user_response == 'bye':
+    flag = False
+    print("CYBERBOT: Goodbye! Stay safe online.")
+
+elif user_response in ['thanks', 'thank you']:
+    flag = False
+    print("CYBERBOT: You're welcome. Happy learning!")
+
+elif greeting(user_response) is not None:
+    print("CYBERBOT:", greeting(user_response))
+
+else:
+    print("CYBERBOT:", response(user_response))
+    sent_tokens.remove(user_response)
+```
+  
         
         
 
